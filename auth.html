@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login or Register | HomeRentals</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  <style>
+    /* Additional styles specific to the auth page */
+    .auth-section {
+      min-height: calc(100vh - 200px);
+      display: flex;
+      background-color: var(--color-background-alt);
+    }
+    
+    .auth-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1200px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-lg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    
+    .auth-forms {
+      padding: 3rem;
+      background-color: white;
+    }
+    
+    .auth-hero {
+      background: linear-gradient(to right, var(--color-primary-dark), var(--color-primary));
+      color: white;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .auth-hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .auth-hero p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    
+    .auth-hero .features {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .auth-hero .feature {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .auth-hero .feature-icon {
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 2rem;
+    }
+    
+    .tab {
+      padding: 1rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+    }
+    
+    .tab.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+    }
+    
+    .form-control:focus {
+      border-color: var(--color-primary);
+      outline: none;
+    }
+    
+    .form-text {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--color-text-light);
+    }
+    
+    .password-container {
+      position: relative;
+    }
+    
+    .password-toggle {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--color-text-light);
+      cursor: pointer;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    
+    .radio-group {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .form-footer {
+      margin-top: 2rem;
+      text-align: center;
+    }
+    
+    .social-login {
+      margin-top: 2rem;
+    }
+    
+    .social-login p {
+      text-align: center;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    
+    .social-login p::before,
+    .social-login p::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background-color: var(--color-border);
+    }
+    
+    .social-login p::before {
+      left: 0;
+    }
+    
+    .social-login p::after {
+      right: 0;
+    }
+    
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    .social-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-border);
+      background-color: white;
+      font-size: 1.25rem;
+      transition: var(--transition);
+    }
+    
+    .social-btn.google { color: #DB4437; }
+    .social-btn.facebook { color: #4267B2; }
+    .social-btn.twitter { color: #1DA1F2; }
+    
+    .social-btn:hover {
+      background-color: #f5f5f5;
+    }
+    
+    @media (max-width: 768px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .auth-hero {
+        display: none;
+      }
+      
+      .auth-forms {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="header">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <a href="index.html"><i class="fa-solid fa-house"></i> HomeRentals</a>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="mobile-menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Auth Section -->
+  <section class="auth-section">
+    <div class="container">
+      <div class="auth-container">
+        <div class="auth-forms">
+          <div class="tabs">
+            <div class="tab active" data-tab="login">Login</div>
+            <div class="tab" data-tab="register">Register</div>
+          </div>
+          
+          <div class="tab-content active" id="login-tab">
+            <form id="loginForm" onsubmit="handleLogin(event)">
+              <div class="form-group">
+                <label for="loginUsername">Username or Email</label>
+                <input type="text" class="form-control" id="loginUsername" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <div class="password-container">
+                  <input type="password" class="form-control" id="loginPassword" required>
+                  <button type="button" class="password-toggle">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <a href="#" class="form-text">Forgot your password?</a>
+              </div>
+              
+              <div class="form-group">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="rememberMe">
+                  <span class="form-text">Remember me</span>
+                </label>
+              </div>
+              
+              <button type="submit" class="btn btn-primary btn-full">
+                <i class="fa-solid fa-right-to-bracket"></i> Login
+              </button>
+              
+              <div class="form-footer">
+                <p>Don't have an account? <a href="#register" class="tab-link" data-tab="register">Register now</a></p>
+              </div>
+              
+              <div class="social-login">
+                <p>Or login with</p>
+                <div class="social-buttons">
+                  <button type="button" class="social-btn google">
+                    <i class="fa-brands fa-google"></i>
+                  </button>
+                  <button type="button" class="social-btn facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                  </button>
+                  <button type="button" class="social-btn twitter">
+                    <i class="fa-brands fa-twitter"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+          
+          <div class="tab-content" id="register-tab">
+            <form id="registerForm" onsubmit="handleRegistration(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="regUsername">Username</label>
+                  <input type="text" class="form-control" id="regUsername" required>
+                </div>
+                <div class="form-group">
+                  <label for="regEmail">Email</label>
+                  <input type="email" class="form-control" id="regEmail" required>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="regPassword">Password</label>
+                  <div class="password-container">
+                    <input type="password" class="form-control" id="regPassword" required>
+                    <button type="button" class="password-toggle">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="regConfirmPassword">Confirm Password</label>
+                  <div class="password-container">
+                    <input type="password" class="form-control" id="regConfirmPassword" required>
+                    <button type="button" class="password-toggle">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label>I want to register as</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="userType" value="client" checked>
+                    <span>Client (Renter)</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="userType" value="owner">
+                    <span>Property Owner</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="termsAgreement" required>
+                  <span class="form-text">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                </label>
+              </div>
+              
+              <button type="submit" class="btn btn-primary btn-full">
+                <i class="fa-solid fa-user-plus"></i> Create Account
+              </button>
+              
+              <div class="form-footer">
+                <p>Already have an account? <a href="#login" class="tab-link" data-tab="login">Login</a></p>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <div class="auth-hero">
+          <h1>Welcome to HomeRentals</h1>
+          <p>Your ultimate platform for finding and renting the perfect home across the country.</p>
+          
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </div>
+              <div>
+                <h3>Find Perfect Properties</h3>
+                <p>Search through thousands of verified listings with detailed filters</p>
+              </div>
+            </div>
+            
+            <div class="feature">
+              <div class="feature-icon">
+                <i class="fa-solid fa-house-user"></i>
+              </div>
+              <div>
+                <h3>Differential User Roles</h3>
+                <p>Register as a client to find homes or as an owner to list properties</p>
+              </div>
+            </div>
+            
+            <div class="feature">
+              <div class="feature-icon">
+                <i class="fa-solid fa-credit-card"></i>
+              </div>
+              <div>
+                <h3>Multiple Payment Options</h3>
+                <p>Secure payment gateway supporting UPI, credit/debit cards, and more</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 HomeRentals. All rights reserved.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu (Shows on small screens) -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="logo">
+        <i class="fa-solid fa-house"></i> HomeRentals
+      </div>
+      <button class="mobile-menu-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Tab switching
+      const tabs = document.querySelectorAll('.tab');
+      const tabContents = document.querySelectorAll('.tab-content');
+      const tabLinks = document.querySelectorAll('.tab-link');
+      
+      function switchTab(tabId) {
+        // Remove active class from all tabs and contents
+        tabs.forEach(tab => tab.classList.remove('active'));
+        tabContents.forEach(content => content.classList.remove('active'));
+        
+        // Add active class to clicked tab and its content
+        document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+        document.getElementById(`${tabId}-tab`).classList.add('active');
+      }
+      
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          switchTab(this.dataset.tab);
+        });
+      });
+      
+      tabLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          switchTab(this.dataset.tab);
+        });
+      });
+      
+      // Check hash for tab switching
+      if (window.location.hash === '#register') {
+        switchTab('register');
+      }
+      
+      // Password visibility toggle
+      const passwordToggles = document.querySelectorAll('.password-toggle');
+      
+      passwordToggles.forEach(toggle => {
+        toggle.addEventListener('click', function() {
+          const passwordField = this.previousElementSibling;
+          const icon = this.querySelector('i');
+          
+          if (passwordField.type === 'password') {
+            passwordField.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+          } else {
+            passwordField.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

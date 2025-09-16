@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | HomeRentals</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  <style>
+    /* Additional styles specific to the contact page */
+    .contact-section {
+      padding: 4rem 0;
+      background-color: var(--color-background-alt);
+    }
+    
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .contact-info {
+      background-color: var(--color-primary);
+      color: white;
+      padding: 3rem;
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .contact-info::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .contact-info::after {
+      content: "";
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    .contact-info h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .contact-info p {
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    
+    .contact-methods {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    
+    .contact-detail h3 {
+      margin-bottom: 0.25rem;
+      font-size: 1.1rem;
+    }
+    
+    .contact-detail p, .contact-detail a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+    }
+    
+    .contact-form-container {
+      background-color: white;
+      padding: 3rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+    }
+    
+    .form-control:focus {
+      border-color: var(--color-primary);
+      outline: none;
+    }
+    
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .social-links-contact {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .social-links-contact a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    
+    .social-links-contact a:hover {
+      background-color: white;
+      color: var(--color-primary);
+    }
+    
+    .map-container {
+      margin-top: 4rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      height: 400px;
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--color-text-light);
+    }
+    
+    .map-container i {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      color: var(--color-primary-light);
+    }
+    
+    @media (max-width: 991px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-info,
+      .contact-form-container {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="header">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <a href="index.html"><i class="fa-solid fa-house"></i> HomeRentals</a>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="./index (3).html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="auth-buttons">
+          <a href="auth.html" class="btn btn-outline"><i class="fa-solid fa-key"></i> Login</a>
+          <a href="auth.html#register" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Register</a>
+        </div>
+        <div class="mobile-menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-container">
+        <div class="contact-info">
+          <h1>Get in Touch</h1>
+          <p>We'd love to hear from you. Please fill out the form or contact us using the information below.</p>
+          
+          <div class="contact-methods">
+            <div class="contact-method">
+              <div class="contact-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="contact-detail">
+                <h3>Our Office</h3>
+                <p>123 Main Street, Mumbai<br>Maharashtra, India 400001</p>
+              </div>
+            </div>
+            
+            <div class="contact-method">
+              <div class="contact-icon">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div class="contact-detail">
+                <h3>Phone Number</h3>
+                <p>+91 123-456-7890</p>
+                <p>+91 987-654-3210</p>
+              </div>
+            </div>
+            
+            <div class="contact-method">
+              <div class="contact-icon">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="contact-detail">
+                <h3>Email Address</h3>
+                <p>info@homerentals.com</p>
+                <p>support@homerentals.com</p>
+              </div>
+            </div>
+            
+            <div class="contact-method">
+              <div class="contact-icon">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div class="contact-detail">
+                <h3>Working Hours</h3>
+                <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                <p>Saturday: 10:00 AM - 4:00 PM</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="social-links-contact">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="contact-form-container">
+          <h2>Send us a Message</h2>
+          <form id="contactForm" onsubmit="handleContactForm(event)">
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input type="text" class="form-control" id="contactName" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" class="form-control" id="contactEmail" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <input type="text" class="form-control" id="contactSubject" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea class="form-control" id="contactMessage" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Map Section -->
+      <div class="map-container">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <h2>Our Location</h2>
+        <p>123 Main Street, Mumbai, Maharashtra, India 400001</p>
+        <p class="form-text">In a real application, this would be an interactive map showing our office location.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Find answers to common questions about our services</p>
+      </div>
+      
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>How do I rent a property through HomeRentals?</h3>
+            <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>To rent a property, first create an account as a client. Browse available properties, use filters to narrow your search, and contact property owners through our platform. Once you find a suitable property, you can schedule visits and complete the rental agreement online.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>How can I list my property for rent?</h3>
+            <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Register as a property owner, go to your dashboard, and click on "List New Property." Fill in the details, upload high-quality photos, set your rental price, and publish. Our team will review your listing to ensure it meets our standards before it goes live.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>What payment methods are accepted?</h3>
+            <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>We accept various payment methods including credit/debit cards, UPI, net banking, and wallet payments. All transactions are secure and processed through our trusted payment gateway. We do not accept cash payments for security reasons.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Is there a security deposit for rentals?</h3>
+            <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes, most properties require a security deposit, typically equivalent to 1-2 months' rent. This deposit is refundable at the end of your tenancy, subject to property condition assessment. The exact amount is specified on each property listing.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>How do I report issues with a rental property?</h3>
+            <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>For issues with a property, first contact the property owner through our messaging system. If the issue persists, use the "Report Issue" feature in your dashboard or contact our support team. We mediate disputes between renters and owners to ensure fair resolution.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <div class="footer-logo">
+            <i class="fa-solid fa-house"></i> HomeRentals
+          </div>
+          <p>Your trusted platform for finding and renting properties across the country.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Property Types</h3>
+          <ul class="footer-links">
+            <li><a href="#">Apartments</a></li>
+            <li><a href="#">Houses</a></li>
+            <li><a href="#">Villas</a></li>
+            <li><a href="#">Commercial</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Subscribe to Our Newsletter</h3>
+          <p>Get the latest property listings and updates</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your Email Address" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 HomeRentals. All rights reserved.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu (Shows on small screens) -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="logo">
+        <i class="fa-solid fa-house"></i> HomeRentals
+      </div>
+      <button class="mobile-menu-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="mobile-auth-buttons">
+      <a href="auth.html" class="btn btn-outline btn-full"><i class="fa-solid fa-key"></i> Login</a>
+      <a href="auth.html#register" class="btn btn-primary btn-full"><i class="fa-solid fa-user-plus"></i> Register</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // FAQ Toggle
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', function() {
+          const faqItem = this.parentElement;
+          const isActive = faqItem.classList.contains('active');
+          
+          // Close all FAQ items
+          document.querySelectorAll('.faq-item').forEach(item => {
+            item.classList.remove('active');
+            
+            // Update icons
+            const icon = item.querySelector('.faq-toggle i');
+            icon.classList.remove('fa-minus');
+            icon.classList.add('fa-plus');
+          });
+          
+          // Toggle current item if it wasn't active
+          if (!isActive) {
+            faqItem.classList.add('active');
+            
+            // Update icon
+            const icon = this.querySelector('.faq-toggle i');
+            icon.classList.remove('fa-plus');
+            icon.classList.add('fa-minus');
+          }
+        });
+      });
+    });
+  </script>
+  <style>
+    /* FAQ Section Styles */
+    .faq-section {
+      padding: 4rem 0;
+      background-color: white;
+    }
+    
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .faq-item {
+      margin-bottom: 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem;
+      background-color: white;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .faq-question h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    
+    .faq-toggle {
+      font-size: 1.1rem;
+      color: var(--color-primary);
+    }
+    
+    .faq-answer {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    
+    .faq-item.active .faq-answer {
+      padding: 0 1.25rem 1.25rem;
+      max-height: 500px;
+    }
+    
+    .faq-item.active .faq-question {
+      background-color: #f8f9fa;
+    }
+  </style>
+</body>
+</html>

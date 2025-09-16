@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeRentals - Find Your Perfect Rental Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="header">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <a href="./index (3).html"><i class="fa-solid fa-house"></i> HomeRentals</a>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="./index (3).html" class="active">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="./contact (1).html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="auth-buttons">
+          <a href="auth.html" class="btn btn-outline"><i class="fa-solid fa-key"></i> Login</a>
+          <a href="auth.html#register" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Register</a>
+        </div>
+        <div class="mobile-menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Find Your Perfect Home</h1>
+        <p>Discover beautiful properties for rent across the country</p>
+        <div class="search-container">
+          <div class="search-box">
+            <input type="text" placeholder="Enter city, area or location">
+            <button class="btn btn-search"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+          </div>
+          <button class="filter-toggle" id="filterToggle">
+            <i class="fa-solid fa-sliders"></i> Filters
+          </button>
+        </div>
+        <div class="filters-panel" id="filtersPanel">
+          <div class="filter-grid">
+            <div class="filter-group">
+              <label>Price Range</label>
+              <div class="range-inputs">
+                <input type="number" placeholder="Min" min="0">
+                <span>to</span>
+                <input type="number" placeholder="Max" min="0">
+              </div>
+            </div>
+            <div class="filter-group">
+              <label>Bedrooms</label>
+              <select>
+                <option value="">Any</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4+">4+</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Property Type</label>
+              <select>
+                <option value="">Any</option>
+                <option value="apartment">Apartment</option>
+                <option value="house">House</option>
+                <option value="villa">Villa</option>
+                <option value="condo">Condo</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-options">
+            <div class="filter-checkbox">
+              <input type="checkbox" id="furnished">
+              <label for="furnished">Furnished</label>
+            </div>
+            <div class="filter-checkbox">
+              <input type="checkbox" id="parking">
+              <label for="parking">Parking</label>
+            </div>
+            <div class="filter-checkbox">
+              <input type="checkbox" id="petFriendly">
+              <label for="petFriendly">Pet Friendly</label>
+            </div>
+            <div class="filter-checkbox">
+              <input type="checkbox" id="availableOnly" checked>
+              <label for="availableOnly">Available Only</label>
+            </div>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn-outline">Reset</button>
+            <button class="btn btn-primary">Apply Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Properties Section -->
+  <section class="featured-properties">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Properties</h2>
+        <p>Explore our most popular rental listings</p>
+      </div>
+      <div class="property-grid" id="featuredProperties">
+        <!-- Property cards will be loaded dynamically with JavaScript -->
+        <!-- Loading placeholder -->
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Loading properties...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p>Find and rent your perfect home in three simple steps</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <h3>Search Properties</h3>
+          <p>Browse through our extensive list of rental properties with advanced filters to find what suits your needs.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">
+            <i class="fa-solid fa-house-circle-check"></i>
+          </div>
+          <h3>Schedule a Visit</h3>
+          <p>Contact the property owner to schedule a visit to your preferred properties and explore the neighborhood.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <h3>Secure Your Home</h3>
+          <p>Complete the rental agreement and payment process securely through our platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Our Customers Say</h2>
+        <p>Real experiences from our satisfied clients</p>
+      </div>
+      <div class="testimonial-slider" id="testimonialSlider">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>Found my dream apartment in just two days! The filtering system made it so easy to find exactly what I was looking for in my budget.</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sophia Williams">
+            </div>
+            <div class="author-info">
+              <h4>Sophia Williams</h4>
+              <p>Mumbai</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>As a property owner, I've had a seamless experience listing my houses. The platform is user-friendly and I've found reliable tenants quickly.</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rajesh Patel">
+            </div>
+            <div class="author-info">
+              <h4>Rajesh Patel</h4>
+              <p>Delhi</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>The virtual tours feature saved me so much time. I could narrow down my choices before physically visiting the properties. Highly recommend!</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Priya Sharma">
+            </div>
+            <div class="author-info">
+              <h4>Priya Sharma</h4>
+              <p>Bangalore</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-controls">
+        <button class="control-btn prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="testimonial-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <button class="control-btn next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <div class="footer-logo">
+            <i class="fa-solid fa-house"></i> HomeRentals
+          </div>
+          <p>Your trusted platform for finding and renting properties across the country.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="./index (3).html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Property Types</h3>
+          <ul class="footer-links">
+            <li><a href="#">Apartments</a></li>
+            <li><a href="#">Houses</a></li>
+            <li><a href="#">Villas</a></li>
+            <li><a href="#">Commercial</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Subscribe to Our Newsletter</h3>
+          <p>Get the latest property listings and updates</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your Email Address" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 HomeRentals. All rights reserved.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu (Shows on small screens) -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="logo">
+        <i class="fa-solid fa-house"></i> HomeRentals
+      </div>
+      <button class="mobile-menu-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="./index (3).html" class="active">Home</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="mobile-auth-buttons">
+      <a href="auth.html" class="btn btn-outline btn-full"><i class="fa-solid fa-key"></i> Login</a>
+      <a href="auth.html#register" class="btn btn-primary btn-full"><i class="fa-solid fa-user-plus"></i> Register</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details | HomeRentals</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  <style>
+    /* Additional styles specific to property detail page */
+    
+    /* Sidebar Tabs */
+    .sidebar-tabs {
+      background-color: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    
+    .tab-buttons {
+      display: flex;
+      border-bottom: 1px solid var(--color-border);
+    }
+    
+    .tab-btn {
+      flex: 1;
+      padding: 1rem;
+      text-align: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--color-text);
+      transition: var(--transition);
+      border-bottom: 2px solid transparent;
+    }
+    
+    .tab-btn.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+    
+    .tab-content {
+      display: none;
+      padding: 0;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* Payment Styles */
+    .payment-card {
+      padding: 1.5rem;
+    }
+    
+    .payment-card h3 {
+      margin-bottom: 1.5rem;
+    }
+    
+    .payment-summary {
+      margin-bottom: 1.5rem;
+      background-color: var(--color-background-alt);
+      padding: 1rem;
+      border-radius: var(--radius);
+    }
+    
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+    
+    .summary-item.total {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--color-border);
+    }
+    
+    .payment-methods h4 {
+      margin-bottom: 1rem;
+    }
+    
+    .method-tabs {
+      display: flex;
+      margin-bottom: 1.5rem;
+      background-color: var(--color-background-alt);
+      border-radius: var(--radius);
+      padding: 0.3rem;
+    }
+    
+    .method-tab {
+      flex: 1;
+      padding: 0.75rem 0.5rem;
+      text-align: center;
+      background: none;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    
+    .method-tab.active {
+      background-color: white;
+      box-shadow: var(--shadow-sm);
+      color: var(--color-primary);
+    }
+    
+    .method-content {
+      display: none;
+    }
+    
+    .method-content.active {
+      display: block;
+    }
+    
+    .card-icons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    
+    .upi-apps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .upi-app {
+      position: relative;
+      text-align: center;
+    }
+    
+    .upi-app input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+    
+    .upi-app-icon {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-background-alt);
+      color: var(--color-primary);
+      border-radius: var(--radius);
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+      border: 2px solid transparent;
+      transition: var(--transition);
+    }
+    
+    .upi-app input:checked + label .upi-app-icon {
+      border-color: var(--color-primary);
+      background-color: rgba(79, 70, 229, 0.1);
+    }
+    
+    .upi-input-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .btn-verify {
+      background-color: var(--color-primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+    }
+    
+    .bank-list {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+    }
+    
+    .bank-option {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--color-border);
+      position: relative;
+    }
+    
+    .bank-option:last-child {
+      border-bottom: none;
+    }
+    
+    .bank-option input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+    
+    .bank-option label {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    
+    .bank-option label::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--color-border);
+      border-radius: 50%;
+      margin-right: 0.75rem;
+      transition: var(--transition);
+    }
+    
+    .bank-option input:checked + label::before {
+      border-color: var(--color-primary);
+      background-color: var(--color-primary);
+      box-shadow: inset 0 0 0 4px white;
+    }
+    
+    .payment-footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--color-text-light);
+    }
+    
+    .payment-footer i {
+      color: var(--color-success);
+    }
+    
+    /* Payment Success */
+    .payment-success {
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+    
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--color-success);
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+    }
+    
+    .payment-success h3 {
+      margin-bottom: 1rem;
+      color: var(--color-success);
+    }
+    
+    .payment-success p {
+      margin-bottom: 0.75rem;
+      color: var(--color-text);
+    }
+    
+    .success-actions {
+      margin-top: 1.5rem;
+    }
+    .breadcrumb-section {
+      background-color: var(--color-background-alt);
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    
+    .breadcrumb-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .breadcrumb-list li {
+      display: flex;
+      align-items: center;
+    }
+    
+    .breadcrumb-list li:not(:last-child)::after {
+      content: "/";
+      margin: 0 0.5rem;
+      color: var(--color-text-light);
+    }
+    
+    .breadcrumb-list a {
+      color: var(--color-text-light);
+    }
+    
+    .breadcrumb-list a:hover {
+      color: var(--color-primary);
+    }
+    
+    .breadcrumb-list .active {
+      color: var(--color-text);
+      font-weight: 500;
+    }
+    
+    .property-detail-section {
+      padding: 3rem 0;
+      background-color: var(--color-background-alt);
+    }
+    
+    .property-detail-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+    
+    .property-image-gallery {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background-color: white;
+    }
+    
+    .main-image {
+      position: relative;
+      height: 400px;
+    }
+    
+    .main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .thumbnail-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      padding: 0.5rem;
+    }
+    
+    .thumbnail {
+      height: 80px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: var(--transition);
+    }
+    
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .thumbnail.active, .thumbnail:hover {
+      opacity: 1;
+      box-shadow: 0 0 0 2px var(--color-primary);
+    }
+    
+    .property-info {
+      background-color: white;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    
+    .property-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 1.5rem;
+    }
+    
+    .property-title {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .property-location {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-text-light);
+      margin-bottom: 0.5rem;
+    }
+    
+    .property-price {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+    
+    .property-price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--color-text-light);
+    }
+    
+    .property-overview h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .property-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .feature-item {
+      text-align: center;
+    }
+    
+    .feature-item i {
+      font-size: 1.5rem;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .feature-item span {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    
+    .feature-item p {
+      color: var(--color-text-light);
+      font-size: 0.875rem;
+      margin: 0;
+    }
+    
+    .property-amenities {
+      margin-bottom: 2rem;
+    }
+    
+    .amenities-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    
+    .amenities-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .amenities-list li.available i {
+      color: var(--color-success);
+    }
+    
+    .amenities-list li.unavailable {
+      color: var(--color-text-light);
+    }
+    
+    .amenities-list li.unavailable i {
+      color: var(--color-danger);
+    }
+    
+    .property-description {
+      margin-bottom: 2rem;
+    }
+    
+    .property-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .property-actions button[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .contact-card {
+      background-color: white;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-top: 2rem;
+    }
+    
+    .owner-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .owner-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+    
+    .owner-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .owner-details h3 {
+      margin-bottom: 0.25rem;
+    }
+    
+    .owner-details p {
+      color: var(--color-text-light);
+      margin: 0;
+      font-size: 0.875rem;
+    }
+    
+    .contact-form .form-group {
+      margin-bottom: 1rem;
+    }
+    
+    .map-section {
+      margin-top: 2rem;
+    }
+    
+    .map-container {
+      height: 400px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+    
+    .map-container i {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      color: var(--color-primary-light);
+    }
+    
+    .similar-properties {
+      margin-top: 4rem;
+    }
+    
+    @media (max-width: 991px) {
+      .property-detail-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .property-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .main-image {
+        height: 300px;
+      }
+      
+      .thumbnail-gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="header">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <a href="index.html"><i class="fa-solid fa-house"></i> HomeRentals</a>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="auth-buttons">
+          <a href="auth.html" class="btn btn-outline"><i class="fa-solid fa-key"></i> Login</a>
+          <a href="auth.html#register" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Register</a>
+        </div>
+        <div class="mobile-menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <section class="breadcrumb-section">
+    <div class="container">
+      <ul class="breadcrumb-list" id="breadcrumbs">
+        <li><a href="./index (3).html">Home</a></li>
+        <li><a href="properties.html">Properties</a></li>
+        <li class="active">Property Details</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Property Detail Section -->
+  <section class="property-detail-section">
+    <div class="container">
+      <div class="property-detail-container">
+        <div id="propertyDetail">
+          <!-- Property details will be loaded by JavaScript -->
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading property details...</p>
+          </div>
+        </div>
+        
+        <div class="sidebar">
+          <div class="sidebar-tabs">
+            <div class="tab-buttons">
+              <button class="tab-btn active" data-tab="contact">Contact Owner</button>
+              <button class="tab-btn" data-tab="payment">Make Payment</button>
+            </div>
+            
+            <!-- Contact Tab -->
+            <div class="tab-content active" id="contact-tab">
+              <div class="contact-card">
+                <h3>Contact Property Owner</h3>
+                <div class="owner-info">
+                  <div class="owner-avatar">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Property Owner">
+                  </div>
+                  <div class="owner-details">
+                    <h3>Rajesh Kumar</h3>
+                    <p>Property Owner</p>
+                    <p>Member since 2022</p>
+                  </div>
+                </div>
+                
+                <form class="contact-form">
+                  <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Your Email" required>
+                  </div>
+                  <div class="form-group">
+                    <input type="tel" class="form-control" placeholder="Your Phone Number" required>
+                  </div>
+                  <div class="form-group">
+                    <textarea class="form-control" placeholder="I'm interested in this property. Please contact me with more information." rows="4" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fa-solid fa-paper-plane"></i> Send Message
+                  </button>
+                </form>
+                
+                <div class="contact-methods" style="margin-top: 1.5rem;">
+                  <a href="tel:+911234567890" class="btn btn-outline btn-full" style="margin-bottom: 0.75rem;">
+                    <i class="fa-solid fa-phone"></i> Call Owner
+                  </a>
+                  <a href="https://wa.me/911234567890" class="btn btn-outline btn-full" style="background-color: #25D366; color: white; border: none;">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Payment Tab -->
+            <div class="tab-content" id="payment-tab">
+              <div class="payment-card">
+                <h3>Make Payment</h3>
+                
+                <div class="payment-summary">
+                  <div class="summary-item">
+                    <span>Monthly Rent</span>
+                    <span>₹25,000</span>
+                  </div>
+                  <div class="summary-item">
+                    <span>Security Deposit</span>
+                    <span>₹25,000</span>
+                  </div>
+                  <div class="summary-item">
+                    <span>Maintenance Fee</span>
+                    <span>₹2,000</span>
+                  </div>
+                  <div class="summary-item">
+                    <span>Service Fee</span>
+                    <span>₹500</span>
+                  </div>
+                  <div class="summary-item total">
+                    <span>Total Amount</span>
+                    <span>₹52,500</span>
+                  </div>
+                </div>
+                
+                <div class="payment-methods">
+                  <h4>Select Payment Method</h4>
+                  
+                  <div class="method-tabs">
+                    <button class="method-tab active" data-method="card">
+                      <i class="fa-solid fa-credit-card"></i> Card
+                    </button>
+                    <button class="method-tab" data-method="upi">
+                      <i class="fa-solid fa-mobile-screen"></i> UPI
+                    </button>
+                    <button class="method-tab" data-method="netbanking">
+                      <i class="fa-solid fa-building-columns"></i> Net Banking
+                    </button>
+                  </div>
+                  
+                  <!-- Card Payment Form -->
+                  <div class="method-content active" id="card-method">
+                    <div class="card-icons">
+                      <i class="fa-brands fa-cc-visa"></i>
+                      <i class="fa-brands fa-cc-mastercard"></i>
+                      <i class="fa-brands fa-cc-amex"></i>
+                      <span>RuPay</span>
+                    </div>
+                    
+                    <form id="cardPaymentForm">
+                      <div class="form-group">
+                        <label for="cardName">Cardholder Name</label>
+                        <input type="text" id="cardName" class="form-control" placeholder="Name on card" required>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                      </div>
+                      
+                      <div class="form-row">
+                        <div class="form-group">
+                          <label for="cardExpiry">Expiry Date</label>
+                          <input type="text" id="cardExpiry" class="form-control" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        
+                        <div class="form-group">
+                          <label for="cardCVV">CVV</label>
+                          <input type="password" id="cardCVV" class="form-control" placeholder="123" maxlength="4" required>
+                        </div>
+                      </div>
+                      
+                      <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fa-solid fa-lock"></i> Pay Securely
+                      </button>
+                    </form>
+                  </div>
+                  
+                  <!-- UPI Payment Form -->
+                  <div class="method-content" id="upi-method">
+                    <div class="upi-apps">
+                      <div class="upi-app">
+                        <input type="radio" id="gpay" name="upiApp" checked>
+                        <label for="gpay">
+                          <div class="upi-app-icon">G</div>
+                          <span>Google Pay</span>
+                        </label>
+                      </div>
+                      
+                      <div class="upi-app">
+                        <input type="radio" id="phonepe" name="upiApp">
+                        <label for="phonepe">
+                          <div class="upi-app-icon">P</div>
+                          <span>PhonePe</span>
+                        </label>
+                      </div>
+                      
+                      <div class="upi-app">
+                        <input type="radio" id="paytm" name="upiApp">
+                        <label for="paytm">
+                          <div class="upi-app-icon">P</div>
+                          <span>Paytm</span>
+                        </label>
+                      </div>
+                      
+                      <div class="upi-app">
+                        <input type="radio" id="bhim" name="upiApp">
+                        <label for="bhim">
+                          <div class="upi-app-icon">B</div>
+                          <span>BHIM</span>
+                        </label>
+                      </div>
+                    </div>
+                    
+                    <form id="upiPaymentForm">
+                      <div class="form-group">
+                        <label for="upiId">UPI ID</label>
+                        <div class="upi-input-group">
+                          <input type="text" id="upiId" class="form-control" placeholder="yourname@upi" required>
+                          <button type="button" class="btn btn-verify">Verify</button>
+                        </div>
+                      </div>
+                      
+                      <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fa-solid fa-lock"></i> Pay ₹52,500
+                      </button>
+                    </form>
+                  </div>
+                  
+                  <!-- Net Banking Form -->
+                  <div class="method-content" id="netbanking-method">
+                    <div class="bank-list">
+                      <div class="bank-option">
+                        <input type="radio" id="sbi" name="bank" checked>
+                        <label for="sbi">
+                          <span>State Bank of India</span>
+                        </label>
+                      </div>
+                      
+                      <div class="bank-option">
+                        <input type="radio" id="hdfc" name="bank">
+                        <label for="hdfc">
+                          <span>HDFC Bank</span>
+                        </label>
+                      </div>
+                      
+                      <div class="bank-option">
+                        <input type="radio" id="icici" name="bank">
+                        <label for="icici">
+                          <span>ICICI Bank</span>
+                        </label>
+                      </div>
+                      
+                      <div class="bank-option">
+                        <input type="radio" id="axis" name="bank">
+                        <label for="axis">
+                          <span>Axis Bank</span>
+                        </label>
+                      </div>
+                      
+                      <div class="bank-option">
+                        <input type="radio" id="other" name="bank">
+                        <label for="other">
+                          <span>Other Bank</span>
+                        </label>
+                      </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary btn-full bank-proceed">
+                      <i class="fa-solid fa-lock"></i> Proceed to Pay
+                    </button>
+                  </div>
+                  
+                  <div class="payment-footer">
+                    <p><i class="fa-solid fa-shield-check"></i> Secure payment gateway</p>
+                    <p>Your payment information is encrypted and secure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Map Section -->
+      <div class="map-section">
+        <h2>Property Location</h2>
+        <div class="map-container" id="propertyMap">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <h3>Map View</h3>
+          <p>In a real application, this would be an interactive map showing the property location.</p>
+        </div>
+      </div>
+      
+      <!-- Similar Properties -->
+      <div class="similar-properties">
+        <div class="section-header">
+          <h2>Similar Properties</h2>
+          <p>You might also be interested in these properties</p>
+        </div>
+        <div class="property-grid" id="similarProperties">
+          <!-- Similar properties will be loaded by JavaScript -->
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading similar properties...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <div class="footer-logo">
+            <i class="fa-solid fa-house"></i> HomeRentals
+          </div>
+          <p>Your trusted platform for finding and renting properties across the country.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Property Types</h3>
+          <ul class="footer-links">
+            <li><a href="#">Apartments</a></li>
+            <li><a href="#">Houses</a></li>
+            <li><a href="#">Villas</a></li>
+            <li><a href="#">Commercial</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Subscribe to Our Newsletter</h3>
+          <p>Get the latest property listings and updates</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your Email Address" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 HomeRentals. All rights reserved.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu (Shows on small screens) -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="logo">
+        <i class="fa-solid fa-house"></i> HomeRentals
+      </div>
+      <button class="mobile-menu-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="mobile-auth-buttons">
+      <a href="auth.html" class="btn btn-outline btn-full"><i class="fa-solid fa-key"></i> Login</a>
+      <a href="auth.html#register" class="btn btn-primary btn-full"><i class="fa-solid fa-user-plus"></i> Register</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get property ID from URL
+      const propertyId = getPropertyIdFromUrl();
+      
+      // Load property details
+      if (propertyId) {
+        loadPropertyDetails(propertyId);
+      } else {
+        // If no property ID found in URL, show error
+        const propertyDetail = document.getElementById('propertyDetail');
+        propertyDetail.innerHTML = `
+          <div class="error-message">
+            <h2>Property Not Found</h2>
+            <p>The property you're looking for doesn't exist or has been removed.</p>
+            <a href="index.html" class="btn btn-primary">Back to Home</a>
+          </div>
+        `;
+      }
+      
+      // Image Gallery Functionality (would be implemented for multiple images)
+      document.addEventListener('click', function(e) {
+        if (e.target.closest('.thumbnail')) {
+          const thumbnail = e.target.closest('.thumbnail');
+          const thumbnails = document.querySelectorAll('.thumbnail');
+          const mainImage = document.querySelector('.main-image img');
+          
+          // Update active thumbnail
+          thumbnails.forEach(thumb => thumb.classList.remove('active'));
+          thumbnail.classList.add('active');
+          
+          // Update main image
+          mainImage.src = thumbnail.querySelector('img').src;
+        }
+      });
+      
+      // Contact Form Submission
+      const contactForm = document.querySelector('.contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          alert('Your message has been sent to the property owner. They will contact you soon!');
+          this.reset();
+        });
+      }
+      
+      // Sidebar Tabs
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      tabButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons and contents
+          tabButtons.forEach(btn => btn.classList.remove('active'));
+          tabContents.forEach(content => content.classList.remove('active'));
+          
+          // Add active class to clicked button and its content
+          this.classList.add('active');
+          const tabId = this.getAttribute('data-tab');
+          document.getElementById(`${tabId}-tab`).classList.add('active');
+        });
+      });
+      
+      // Payment Method Tabs
+      const methodTabs = document.querySelectorAll('.method-tab');
+      const methodContents = document.querySelectorAll('.method-content');
+      
+      methodTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Remove active class from all tabs and contents
+          methodTabs.forEach(t => t.classList.remove('active'));
+          methodContents.forEach(c => c.classList.remove('active'));
+          
+          // Add active class to clicked tab and its content
+          this.classList.add('active');
+          const methodId = this.getAttribute('data-method');
+          document.getElementById(`${methodId}-method`).classList.add('active');
+        });
+      });
+      
+      // Card Payment Form
+      const cardPaymentForm = document.getElementById('cardPaymentForm');
+      if (cardPaymentForm) {
+        cardPaymentForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          handlePaymentSuccess();
+        });
+      }
+      
+      // UPI Payment Form
+      const upiPaymentForm = document.getElementById('upiPaymentForm');
+      if (upiPaymentForm) {
+        upiPaymentForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          handlePaymentSuccess();
+        });
+      }
+      
+      // UPI Verification Button
+      const verifyBtn = document.querySelector('.btn-verify');
+      if (verifyBtn) {
+        verifyBtn.addEventListener('click', function() {
+          const upiId = document.getElementById('upiId').value;
+          if (upiId && upiId.includes('@')) {
+            alert('UPI ID verified successfully!');
+          } else {
+            alert('Please enter a valid UPI ID (e.g., username@upi)');
+          }
+        });
+      }
+      
+      // Net Banking Proceed Button
+      const bankProceedBtn = document.querySelector('.bank-proceed');
+      if (bankProceedBtn) {
+        bankProceedBtn.addEventListener('click', function() {
+          const selectedBank = document.querySelector('input[name="bank"]:checked');
+          if (selectedBank) {
+            // In a real application, this would redirect to the bank's website
+            alert(`Redirecting to ${selectedBank.nextElementSibling.textContent.trim()} payment gateway...`);
+            setTimeout(handlePaymentSuccess, 1500);
+          }
+        });
+      }
+      
+      // Handle Payment Success
+      function handlePaymentSuccess() {
+        // Create success message
+        const paymentSuccessHtml = `
+          <div class="payment-success">
+            <div class="success-icon">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <h3>Payment Successful!</h3>
+            <p>Your payment for "Modern Apartment in City Center" has been processed successfully. A confirmation email has been sent to your registered email address.</p>
+            <p>Payment ID: <strong>PAY${Math.floor(Math.random() * 1000000)}</strong></p>
+            <p>Transaction Date: ${new Date().toLocaleDateString()}</p>
+            <div class="success-actions">
+              <button class="btn btn-primary" onclick="window.location.href='dashboard.html'">
+                <i class="fa-solid fa-tachometer-alt"></i> Go to Dashboard
+              </button>
+            </div>
+          </div>
+        `;
+        
+        // Replace payment tab content with success message
+        const paymentTab = document.getElementById('payment-tab');
+        if (paymentTab) {
+          paymentTab.innerHTML = paymentSuccessHtml;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

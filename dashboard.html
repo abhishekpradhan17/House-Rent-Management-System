@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | HomeRentals</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  <style>
+    /* Dashboard specific styles */
+    .dashboard-container {
+      background-color: var(--color-background-alt);
+      min-height: calc(100vh - 64px);
+      display: flex;
+    }
+    
+    .dashboard-sidebar {
+      width: 260px;
+      background-color: white;
+      border-right: 1px solid var(--color-border);
+      padding: 1.5rem;
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 1.5rem;
+    }
+    
+    .user-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--color-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--color-primary);
+    }
+    
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    
+    .user-details h3 {
+      margin-bottom: 0.25rem;
+      font-size: 1.1rem;
+    }
+    
+    .user-details p {
+      color: var(--color-text-light);
+      font-size: 0.875rem;
+      margin: 0;
+    }
+    
+    .sidebar-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      color: var(--color-text);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .menu-item:hover {
+      background-color: var(--color-background-alt);
+    }
+    
+    .menu-item.active {
+      background-color: var(--color-primary);
+      color: white;
+    }
+    
+    .menu-item i {
+      font-size: 1.25rem;
+      width: 24px;
+      text-align: center;
+    }
+    
+    .menu-category {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--color-text-light);
+      margin: 1.5rem 0 0.5rem;
+      padding-left: 1rem;
+    }
+    
+    .dashboard-main {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+    
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    
+    .dashboard-title h1 {
+      margin-bottom: 0.5rem;
+    }
+    
+    .dashboard-title p {
+      color: var(--color-text-light);
+    }
+    
+    .dashboard-actions {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+      background-color: white;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    
+    .stat-icon.primary {
+      background-color: rgba(79, 70, 229, 0.1);
+      color: var(--color-primary);
+    }
+    
+    .stat-icon.success {
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--color-success);
+    }
+    
+    .stat-icon.warning {
+      background-color: rgba(245, 158, 11, 0.1);
+      color: var(--color-warning);
+    }
+    
+    .stat-icon.danger {
+      background-color: rgba(239, 68, 68, 0.1);
+      color: var(--color-danger);
+    }
+    
+    .stat-details h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .stat-details p {
+      color: var(--color-text-light);
+      font-size: 0.875rem;
+      margin: 0;
+    }
+    
+    .content-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 2rem;
+    }
+    
+    .content-tab {
+      padding: 1rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+    }
+    
+    .content-tab.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .property-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .property-card-dashboard {
+      background-color: white;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    
+    .property-card-dashboard .property-image {
+      height: 180px;
+      position: relative;
+    }
+    
+    .property-card-dashboard .property-content {
+      padding: 1.25rem;
+    }
+    
+    .property-card-dashboard .property-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .property-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-border);
+    }
+    
+    .property-status {
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    
+    .property-status.active {
+      color: var(--color-success);
+    }
+    
+    .property-status.pending {
+      color: var(--color-warning);
+    }
+    
+    .property-status.inactive {
+      color: var(--color-danger);
+    }
+    
+    .property-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+    
+    .action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-background-alt);
+      color: var(--color-text);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    
+    .action-btn:hover {
+      background-color: var(--color-primary);
+      color: white;
+    }
+    
+    .recent-activities {
+      background-color: white;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    
+    .activity-item {
+      display: flex;
+      gap: 1rem;
+      position: relative;
+      padding-left: 1.25rem;
+    }
+    
+    .activity-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+    }
+    
+    .activity-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 20px;
+      width: 2px;
+      height: calc(100% + 5px);
+      background-color: var(--color-border);
+    }
+    
+    .activity-content h4 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .activity-content p {
+      color: var(--color-text-light);
+      font-size: 0.875rem;
+      margin: 0;
+    }
+    
+    .activity-time {
+      color: var(--color-text-light);
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+    
+    /* Table Styles */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+    }
+    
+    .data-table th, .data-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+    }
+    
+    .data-table th {
+      font-weight: 600;
+      color: var(--color-text-light);
+      background-color: var(--color-background-alt);
+    }
+    
+    .data-table tr:hover {
+      background-color: var(--color-background-alt);
+    }
+    
+    .payment-status {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    
+    .payment-status.paid {
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--color-success);
+    }
+    
+    .payment-status.pending {
+      background-color: rgba(245, 158, 11, 0.1);
+      color: var(--color-warning);
+    }
+    
+    .payment-status.failed {
+      background-color: rgba(239, 68, 68, 0.1);
+      color: var(--color-danger);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      background-color: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+    
+    .empty-state i {
+      font-size: 4rem;
+      color: var(--color-primary-light);
+      margin-bottom: 1.5rem;
+    }
+    
+    .empty-state h3 {
+      margin-bottom: 1rem;
+    }
+    
+    .empty-state p {
+      color: var(--color-text-light);
+      max-width: 400px;
+      margin: 0 auto 1.5rem;
+    }
+    
+    /* Mobile Styles */
+    .mobile-sidebar-toggle {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--color-primary);
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+    
+    @media (max-width: 991px) {
+      .dashboard-container {
+        flex-direction: column;
+      }
+      
+      .dashboard-sidebar {
+        width: 100%;
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        padding: 1rem;
+        display: none;
+      }
+      
+      .dashboard-sidebar.active {
+        display: block;
+      }
+      
+      .mobile-sidebar-toggle {
+        display: flex;
+      }
+      
+      .dashboard-main {
+        padding: 1.5rem;
+      }
+      
+      .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      
+      .dashboard-actions {
+        width: 100%;
+      }
+      
+      .dashboard-actions .btn {
+        flex: 1;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .property-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .data-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="header">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <a href="index.html"><i class="fa-solid fa-house"></i> HomeRentals</a>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="./index (3).html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="./contact (1).html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="auth-buttons">
+          <a href="auth.html" class="btn btn-outline"><i class="fa-solid fa-key"></i> Login</a>
+          <a href="auth.html#register" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Register</a>
+        </div>
+        <div class="mobile-menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Section -->
+  <section class="dashboard-container">
+    <!-- Mobile Sidebar Toggle -->
+    <button class="mobile-sidebar-toggle" id="mobileSidebarToggle">
+      <i class="fa-solid fa-bars"></i> Menu
+    </button>
+    
+    <!-- Dashboard Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="user-info">
+        <div class="user-avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <div class="user-details">
+          <h3>John Smith</h3>
+          <p>Property Owner</p>
+        </div>
+      </div>
+      
+      <div class="sidebar-menu">
+        <a href="#" class="menu-item active">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="fa-solid fa-building"></i>
+          <span>My Properties</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Bookings</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="fa-solid fa-message"></i>
+          <span>Messages</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="fa-solid fa-star"></i>
+          <span>Reviews</span>
+        </a>
+        
+        <div class="menu-category">Finance</div>
+        <a href="#" class="menu-item">
+          <i class="fa-solid fa-credit-card"></i>
+          <span>Payments</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+          <span>Invoices</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Wallet</span>
+        </a>
+        
+        <div class="menu-category">Settings</div>
+        <a href="#" class="menu-item">
+          <i class="fa-solid fa-user-gear"></i>
+          <span>Account Settings</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="fa-solid fa-bell"></i>
+          <span>Notifications</span>
+        </a>
+        <a href="index.html" class="menu-item">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    
+    <!-- Dashboard Main Content -->
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <div class="dashboard-title">
+          <h1>Owner Dashboard</h1>
+          <p>Manage your properties and bookings</p>
+        </div>
+        <div class="dashboard-actions">
+          <button class="btn btn-outline">
+            <i class="fa-solid fa-download"></i> Export Data
+          </button>
+          <button class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Add Property
+          </button>
+        </div>
+      </div>
+      
+      <!-- Dashboard Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon primary">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <div class="stat-details">
+            <h3>5</h3>
+            <p>Total Properties</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon success">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <div class="stat-details">
+            <h3>12</h3>
+            <p>Active Bookings</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon warning">
+            <i class="fa-solid fa-message"></i>
+          </div>
+          <div class="stat-details">
+            <h3>8</h3>
+            <p>New Messages</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon danger">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+          </div>
+          <div class="stat-details">
+            <h3>₹1,25,000</h3>
+            <p>Total Revenue</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Content Tabs -->
+      <div class="content-tabs">
+        <div class="content-tab active" data-tab="properties">Properties</div>
+        <div class="content-tab" data-tab="bookings">Recent Bookings</div>
+        <div class="content-tab" data-tab="activities">Activities</div>
+      </div>
+      
+      <!-- Properties Tab Content -->
+      <div class="tab-content active" id="properties-tab">
+        <div class="property-list">
+          <!-- Property 1 -->
+          <div class="property-card-dashboard">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YXBhcnRtZW50fGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60" alt="Modern Apartment">
+              <div class="property-badge">Available</div>
+            </div>
+            <div class="property-content">
+              <h3 class="property-title">Modern Apartment in City Center</h3>
+              <div class="property-location">
+                <i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra
+              </div>
+              <div class="property-price">₹25,000 <span>/month</span></div>
+              <div class="property-meta">
+                <div class="property-status active">Active</div>
+                <div class="property-actions">
+                  <a href="#" class="action-btn" title="Edit">
+                    <i class="fa-solid fa-edit"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="View">
+                    <i class="fa-solid fa-eye"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="Delete">
+                    <i class="fa-solid fa-trash"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Property 2 -->
+          <div class="property-card-dashboard">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8aG91c2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60" alt="Spacious Villa">
+              <div class="property-badge">Available</div>
+            </div>
+            <div class="property-content">
+              <h3 class="property-title">Spacious Villa with Garden</h3>
+              <div class="property-location">
+                <i class="fa-solid fa-location-dot"></i> Bangalore, Karnataka
+              </div>
+              <div class="property-price">₹45,000 <span>/month</span></div>
+              <div class="property-meta">
+                <div class="property-status active">Active</div>
+                <div class="property-actions">
+                  <a href="#" class="action-btn" title="Edit">
+                    <i class="fa-solid fa-edit"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="View">
+                    <i class="fa-solid fa-eye"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="Delete">
+                    <i class="fa-solid fa-trash"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Property 3 -->
+          <div class="property-card-dashboard">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGFwYXJ0bWVudHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60" alt="Cozy 1BHK">
+              <div class="property-badge unavailable">Unavailable</div>
+            </div>
+            <div class="property-content">
+              <h3 class="property-title">Cozy 1BHK near Tech Park</h3>
+              <div class="property-location">
+                <i class="fa-solid fa-location-dot"></i> Pune, Maharashtra
+              </div>
+              <div class="property-price">₹15,000 <span>/month</span></div>
+              <div class="property-meta">
+                <div class="property-status inactive">Rented Out</div>
+                <div class="property-actions">
+                  <a href="#" class="action-btn" title="Edit">
+                    <i class="fa-solid fa-edit"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="View">
+                    <i class="fa-solid fa-eye"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="Delete">
+                    <i class="fa-solid fa-trash"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Property 4 -->
+          <div class="property-card-dashboard">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1575517111839-3a3843ee7f5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGNvdHRhZ2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60" alt="Rustic Cottage">
+              <div class="property-badge">Available</div>
+            </div>
+            <div class="property-content">
+              <h3 class="property-title">Rustic Cottage in Countryside</h3>
+              <div class="property-location">
+                <i class="fa-solid fa-location-dot"></i> Lonavala, Maharashtra
+              </div>
+              <div class="property-price">₹18,000 <span>/month</span></div>
+              <div class="property-meta">
+                <div class="property-status active">Active</div>
+                <div class="property-actions">
+                  <a href="#" class="action-btn" title="Edit">
+                    <i class="fa-solid fa-edit"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="View">
+                    <i class="fa-solid fa-eye"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="Delete">
+                    <i class="fa-solid fa-trash"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Bookings Tab Content -->
+      <div class="tab-content" id="bookings-tab">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Client</th>
+              <th>Property</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#BK001</td>
+              <td>Rahul Sharma</td>
+              <td>Modern Apartment in City Center</td>
+              <td>15 Apr 2025</td>
+              <td>15 Oct 2025</td>
+              <td>₹1,50,000</td>
+              <td><span class="payment-status paid">Paid</span></td>
+              <td>
+                <div class="property-actions">
+                  <a href="#" class="action-btn" title="View">
+                    <i class="fa-solid fa-eye"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="Download">
+                    <i class="fa-solid fa-download"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>#BK002</td>
+              <td>Priya Patel</td>
+              <td>Spacious Villa with Garden</td>
+              <td>01 May 2025</td>
+              <td>31 Oct 2025</td>
+              <td>₹2,70,000</td>
+              <td><span class="payment-status pending">Pending</span></td>
+              <td>
+                <div class="property-actions">
+                  <a href="#" class="action-btn" title="View">
+                    <i class="fa-solid fa-eye"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="Download">
+                    <i class="fa-solid fa-download"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>#BK003</td>
+              <td>Vikram Singh</td>
+              <td>Rustic Cottage in Countryside</td>
+              <td>10 Apr 2025</td>
+              <td>17 Apr 2025</td>
+              <td>₹12,600</td>
+              <td><span class="payment-status paid">Paid</span></td>
+              <td>
+                <div class="property-actions">
+                  <a href="#" class="action-btn" title="View">
+                    <i class="fa-solid fa-eye"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="Download">
+                    <i class="fa-solid fa-download"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>#BK004</td>
+              <td>Neha Gupta</td>
+              <td>Modern Apartment in City Center</td>
+              <td>20 May 2025</td>
+              <td>20 Jun 2025</td>
+              <td>₹25,000</td>
+              <td><span class="payment-status failed">Failed</span></td>
+              <td>
+                <div class="property-actions">
+                  <a href="#" class="action-btn" title="View">
+                    <i class="fa-solid fa-eye"></i>
+                  </a>
+                  <a href="#" class="action-btn" title="Download">
+                    <i class="fa-solid fa-download"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <!-- Activities Tab Content -->
+      <div class="tab-content" id="activities-tab">
+        <div class="recent-activities">
+          <h3>Recent Activities</h3>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-content">
+                <h4>New booking received</h4>
+                <p>Rahul Sharma booked Modern Apartment for 6 months</p>
+              </div>
+              <div class="activity-time">2 hours ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-content">
+                <h4>Payment received</h4>
+                <p>₹1,50,000 received for booking #BK001</p>
+              </div>
+              <div class="activity-time">5 hours ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-content">
+                <h4>Property listing updated</h4>
+                <p>You updated details for "Spacious Villa with Garden"</p>
+              </div>
+              <div class="activity-time">Yesterday</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-content">
+                <h4>New message received</h4>
+                <p>Priya Patel sent you a message about Spacious Villa</p>
+              </div>
+              <div class="activity-time">Yesterday</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-content">
+                <h4>New property added</h4>
+                <p>You added "Rustic Cottage in Countryside" to your listings</p>
+              </div>
+              <div class="activity-time">3 days ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-content">
+                <h4>Review received</h4>
+                <p>Vikram Singh left a 5-star review for Rustic Cottage</p>
+              </div>
+              <div class="activity-time">4 days ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 HomeRentals. All rights reserved.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu (Shows on small screens) -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="logo">
+        <i class="fa-solid fa-house"></i> HomeRentals
+      </div>
+      <button class="mobile-menu-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="mobile-auth-buttons">
+      <a href="auth.html" class="btn btn-outline btn-full"><i class="fa-solid fa-key"></i> Login</a>
+      <a href="auth.html#register" class="btn btn-primary btn-full"><i class="fa-solid fa-user-plus"></i> Register</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Tab Switching
+      const contentTabs = document.querySelectorAll('.content-tab');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      contentTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Remove active class from all tabs and contents
+          contentTabs.forEach(t => t.classList.remove('active'));
+          tabContents.forEach(c => c.classList.remove('active'));
+          
+          // Add active class to clicked tab
+          this.classList.add('active');
+          
+          // Show corresponding content
+          const tabId = this.dataset.tab;
+          document.getElementById(`${tabId}-tab`).classList.add('active');
+        });
+      });
+      
+      // Mobile Sidebar Toggle
+      const mobileSidebarToggle = document.getElementById('mobileSidebarToggle');
+      const dashboardSidebar = document.getElementById('dashboardSidebar');
+      
+      if (mobileSidebarToggle && dashboardSidebar) {
+        mobileSidebarToggle.addEventListener('click', function() {
+          dashboardSidebar.classList.toggle('active');
+        });
+      }
+      
+      // Property Actions (for demo purposes)
+      const actionButtons = document.querySelectorAll('.action-btn');
+      actionButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const action = this.getAttribute('title');
+          const propertyTitle = this.closest('.property-card-dashboard')?.querySelector('.property-title')?.textContent || 'property';
+          
+          if (action === 'Delete') {
+            if (confirm(`Are you sure you want to delete "${propertyTitle}"?`)) {
+              alert(`Property "${propertyTitle}" has been deleted.`);
+            }
+          } else {
+            alert(`Action "${action}" performed on "${propertyTitle}".`);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

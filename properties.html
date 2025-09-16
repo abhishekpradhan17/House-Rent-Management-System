@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Properties | HomeRentals</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  <style>
+    /* Additional styles specific to properties page */
+    .properties-header {
+      background-color: var(--color-primary);
+      color: white;
+      padding: 2rem 0;
+    }
+    
+    .properties-header h1 {
+      margin-bottom: 1rem;
+    }
+    
+    .search-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .properties-section {
+      padding: 3rem 0;
+      background-color: var(--color-background-alt);
+    }
+    
+    .properties-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+    }
+    
+    .filter-sidebar {
+      background-color: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      height: fit-content;
+    }
+    
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .filter-header h3 {
+      margin: 0;
+    }
+    
+    .filter-reset {
+      color: var(--color-primary);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    
+    .filter-group {
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 1.5rem;
+    }
+    
+    .filter-group:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+    
+    .filter-group h4 {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    
+    .range-slider {
+      margin-bottom: 1rem;
+    }
+    
+    .range-values {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      color: var(--color-text-light);
+    }
+    
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    
+    .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .checkbox-option input[type="checkbox"] {
+      accent-color: var(--color-primary);
+    }
+    
+    .properties-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .properties-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background-color: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+    
+    .results-count {
+      font-weight: 500;
+    }
+    
+    .view-options {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .view-option {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-background-alt);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .view-option.active, .view-option:hover {
+      background-color: var(--color-primary);
+      color: white;
+    }
+    
+    .sort-filter {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .sort-filter select {
+      padding: 0.5rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+    }
+    
+    .mobile-filter-toggle {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--color-primary);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+    
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    
+    .properties-grid.list-view {
+      grid-template-columns: 1fr;
+    }
+    
+    .properties-grid.list-view .property-card {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+    
+    .properties-grid.list-view .property-image {
+      height: 100%;
+    }
+    
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    
+    .pagination-item {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      background-color: white;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .pagination-item.active {
+      background-color: var(--color-primary);
+      color: white;
+    }
+    
+    .pagination-item:hover:not(.active) {
+      background-color: var(--color-border);
+    }
+    
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      background-color: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+    
+    .no-results i {
+      font-size: 4rem;
+      color: var(--color-primary-light);
+      margin-bottom: 1rem;
+    }
+    
+    .no-results h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    @media (max-width: 991px) {
+      .properties-layout {
+        grid-template-columns: 1fr;
+      }
+      
+      .filter-sidebar {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1000;
+        overflow-y: auto;
+        border-radius: 0;
+      }
+      
+      .filter-sidebar.active {
+        display: block;
+      }
+      
+      .mobile-filter-toggle {
+        display: flex;
+      }
+      
+      .filter-header {
+        position: sticky;
+        top: 0;
+        background-color: white;
+        padding: 1rem 0;
+        z-index: 1;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .properties-toolbar {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      
+      .view-sort-group {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+      }
+      
+      .properties-grid.list-view {
+        grid-template-columns: 1fr;
+      }
+      
+      .properties-grid.list-view .property-card {
+        grid-template-columns: 1fr;
+      }
+      
+      .properties-grid.list-view .property-image {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="header">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <a href="index.html"><i class="fa-solid fa-house"></i> HomeRentals</a>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="./index (3).html">Home</a></li>
+            <li><a href="properties.html" class="active">Properties</a></li>
+            <li><a href="./contact (1).html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="auth-buttons">
+          <a href="auth.html" class="btn btn-outline"><i class="fa-solid fa-key"></i> Login</a>
+          <a href="auth.html#register" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Register</a>
+        </div>
+        <div class="mobile-menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Properties Header with Search -->
+  <section class="properties-header">
+    <div class="container">
+      <h1>Browse Properties</h1>
+      <div class="search-container">
+        <div class="search-box">
+          <input type="text" placeholder="Enter city, area or location" id="searchLocation">
+          <button class="btn btn-search" id="searchButton"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Properties Listing Section -->
+  <section class="properties-section">
+    <div class="container">
+      <button class="mobile-filter-toggle" id="mobileFilterToggle">
+        <i class="fa-solid fa-sliders"></i> Filter Properties
+      </button>
+      
+      <div class="properties-layout">
+        <!-- Filter Sidebar -->
+        <div class="filter-sidebar" id="filterSidebar">
+          <div class="filter-header">
+            <h3>Filter Properties</h3>
+            <button class="filter-reset" id="resetFilters">Reset All</button>
+          </div>
+          
+          <form id="filterForm">
+            <div class="filter-group">
+              <h4>Price Range (Monthly)</h4>
+              <div class="range-slider">
+                <input type="range" id="priceRange" min="5000" max="100000" step="1000" value="50000">
+                <div class="range-values">
+                  <span>₹5,000</span>
+                  <span id="priceValue">₹50,000</span>
+                  <span>₹1,00,000</span>
+                </div>
+              </div>
+              <div class="range-inputs">
+                <input type="number" id="minPrice" placeholder="Min" min="5000" max="100000" class="form-control">
+                <span>to</span>
+                <input type="number" id="maxPrice" placeholder="Max" min="5000" max="100000" class="form-control">
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h4>Property Type</h4>
+              <div class="checkbox-list">
+                <label class="checkbox-option">
+                  <input type="checkbox" name="propertyType" value="apartment"> Apartment
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="propertyType" value="house"> House
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="propertyType" value="villa"> Villa
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="propertyType" value="condo"> Condo
+                </label>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h4>Bedrooms</h4>
+              <div class="checkbox-list">
+                <label class="checkbox-option">
+                  <input type="radio" name="bedrooms" value="any" checked> Any
+                </label>
+                <label class="checkbox-option">
+                  <input type="radio" name="bedrooms" value="1"> 1 Bedroom
+                </label>
+                <label class="checkbox-option">
+                  <input type="radio" name="bedrooms" value="2"> 2 Bedrooms
+                </label>
+                <label class="checkbox-option">
+                  <input type="radio" name="bedrooms" value="3"> 3 Bedrooms
+                </label>
+                <label class="checkbox-option">
+                  <input type="radio" name="bedrooms" value="4+"> 4+ Bedrooms
+                </label>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h4>Amenities</h4>
+              <div class="checkbox-list">
+                <label class="checkbox-option">
+                  <input type="checkbox" name="furnished" id="furnished"> Furnished
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="parking" id="parking"> Parking
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="petFriendly" id="petFriendly"> Pet Friendly
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="available" id="available" checked> Available Only
+                </label>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fa-solid fa-filter"></i> Apply Filters
+            </button>
+          </form>
+        </div>
+        
+        <!-- Properties Content -->
+        <div class="properties-content">
+          <div class="properties-toolbar">
+            <div class="results-count">
+              <span id="resultCount">0</span> properties found
+            </div>
+            
+            <div class="view-sort-group">
+              <div class="view-options">
+                <div class="view-option active" data-view="grid">
+                  <i class="fa-solid fa-grip"></i>
+                </div>
+                <div class="view-option" data-view="list">
+                  <i class="fa-solid fa-list"></i>
+                </div>
+              </div>
+              
+              <div class="sort-filter">
+                <label for="sortBy">Sort by:</label>
+                <select id="sortBy" class="form-control">
+                  <option value="newest">Newest</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="bedrooms">Bedrooms</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <div class="properties-grid" id="allProperties">
+            <!-- Properties will be loaded dynamically with JavaScript -->
+            <div class="loading-spinner">
+              <div class="spinner"></div>
+              <p>Loading properties...</p>
+            </div>
+          </div>
+          
+          <div class="pagination">
+            <div class="pagination-item"><i class="fa-solid fa-chevron-left"></i></div>
+            <div class="pagination-item active">1</div>
+            <div class="pagination-item">2</div>
+            <div class="pagination-item">3</div>
+            <div class="pagination-item"><i class="fa-solid fa-chevron-right"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <div class="footer-logo">
+            <i class="fa-solid fa-house"></i> HomeRentals
+          </div>
+          <p>Your trusted platform for finding and renting properties across the country.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Property Types</h3>
+          <ul class="footer-links">
+            <li><a href="#">Apartments</a></li>
+            <li><a href="#">Houses</a></li>
+            <li><a href="#">Villas</a></li>
+            <li><a href="#">Commercial</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Subscribe to Our Newsletter</h3>
+          <p>Get the latest property listings and updates</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your Email Address" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 HomeRentals. All rights reserved.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu (Shows on small screens) -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="logo">
+        <i class="fa-solid fa-house"></i> HomeRentals
+      </div>
+      <button class="mobile-menu-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html" class="active">Properties</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="mobile-auth-buttons">
+      <a href="auth.html" class="btn btn-outline btn-full"><i class="fa-solid fa-key"></i> Login</a>
+      <a href="auth.html#register" class="btn btn-primary btn-full"><i class="fa-solid fa-user-plus"></i> Register</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load all properties with default filters
+      loadAllProperties({ available: true });
+      
+      // Price Range Slider
+      const priceRange = document.getElementById('priceRange');
+      const priceValue = document.getElementById('priceValue');
+      const minPrice = document.getElementById('minPrice');
+      const maxPrice = document.getElementById('maxPrice');
+      
+      if (priceRange && priceValue) {
+        priceRange.addEventListener('input', function() {
+          priceValue.textContent = '₹' + parseInt(this.value).toLocaleString('en-IN');
+        });
+      }
+      
+      // Filter Form Submission
+      const filterForm = document.getElementById('filterForm');
+      if (filterForm) {
+        filterForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Collect filter values
+          const minPriceValue = minPrice.value ? parseInt(minPrice.value) : null;
+          const maxPriceValue = maxPrice.value ? parseInt(maxPrice.value) : null;
+          
+          const bedroomsRadio = document.querySelector('input[name="bedrooms"]:checked');
+          const bedroomsValue = bedroomsRadio && bedroomsRadio.value !== 'any' ? parseInt(bedroomsRadio.value) : null;
+          
+          // Property types
+          const propertyTypes = [];
+          document.querySelectorAll('input[name="propertyType"]:checked').forEach(checkbox => {
+            propertyTypes.push(checkbox.value);
+          });
+          
+          // Amenities
+          const isFurnished = document.getElementById('furnished').checked;
+          const hasParking = document.getElementById('parking').checked;
+          const isPetFriendly = document.getElementById('petFriendly').checked;
+          const isAvailable = document.getElementById('available').checked;
+          
+          // Apply filters
+          loadAllProperties({
+            minPrice: minPriceValue,
+            maxPrice: maxPriceValue,
+            bedrooms: bedroomsValue,
+            propertyType: propertyTypes.length > 0 ? propertyTypes[0] : null, // Using first selected type for simplicity
+            furnished: document.getElementById('furnished').checked ? true : undefined,
+            parking: document.getElementById('parking').checked ? true : undefined,
+            petFriendly: document.getElementById('petFriendly').checked ? true : undefined,
+            available: isAvailable
+          });
+          
+          // Close mobile filter sidebar if open
+          const filterSidebar = document.getElementById('filterSidebar');
+          if (filterSidebar && filterSidebar.classList.contains('active')) {
+            filterSidebar.classList.remove('active');
+          }
+        });
+      }
+      
+      // Reset Filters
+      const resetFilters = document.getElementById('resetFilters');
+      if (resetFilters) {
+        resetFilters.addEventListener('click', function() {
+          if (filterForm) {
+            filterForm.reset();
+            priceValue.textContent = '₹' + parseInt(priceRange.value).toLocaleString('en-IN');
+            loadAllProperties({ available: true });
+          }
+        });
+      }
+      
+      // Search Button
+      const searchButton = document.getElementById('searchButton');
+      const searchLocation = document.getElementById('searchLocation');
+      
+      if (searchButton && searchLocation) {
+        searchButton.addEventListener('click', function() {
+          const location = searchLocation.value.trim();
+          if (location) {
+            loadAllProperties({ city: location, available: true });
+          }
+        });
+        
+        // Search on Enter key
+        searchLocation.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') {
+            searchButton.click();
+          }
+        });
+      }
+      
+      // View Toggling (Grid/List)
+      const viewOptions = document.querySelectorAll('.view-option');
+      const propertiesGrid = document.getElementById('allProperties');
+      
+      if (viewOptions.length > 0 && propertiesGrid) {
+        viewOptions.forEach(option => {
+          option.addEventListener('click', function() {
+            viewOptions.forEach(opt => opt.classList.remove('active'));
+            this.classList.add('active');
+            
+            const viewType = this.dataset.view;
+            if (viewType === 'list') {
+              propertiesGrid.classList.add('list-view');
+            } else {
+              propertiesGrid.classList.remove('list-view');
+            }
+          });
+        });
+      }
+      
+      // Sorting
+      const sortBy = document.getElementById('sortBy');
+      if (sortBy) {
+        sortBy.addEventListener('change', function() {
+          // In a real app, this would re-fetch or sort the properties
+          alert('Sorting by: ' + this.value);
+        });
+      }
+      
+      // Mobile Filter Toggle
+      const mobileFilterToggle = document.getElementById('mobileFilterToggle');
+      const filterSidebar = document.getElementById('filterSidebar');
+      
+      if (mobileFilterToggle && filterSidebar) {
+        mobileFilterToggle.addEventListener('click', function() {
+          filterSidebar.classList.add('active');
+        });
+        
+        // Close button for mobile filter (adding to filter header)
+        const filterHeader = filterSidebar.querySelector('.filter-header');
+        if (filterHeader) {
+          const closeButton = document.createElement('button');
+          closeButton.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+          closeButton.className = 'mobile-menu-close';
+          closeButton.style.display = 'none'; // Hide on desktop
+          
+          // Show on mobile
+          const mediaQuery = window.matchMedia('(max-width: 991px)');
+          function handleMediaChange(e) {
+            closeButton.style.display = e.matches ? 'block' : 'none';
+          }
+          mediaQuery.addEventListener('change', handleMediaChange);
+          handleMediaChange(mediaQuery); // Initial check
+          
+          closeButton.addEventListener('click', function() {
+            filterSidebar.classList.remove('active');
+          });
+          
+          filterHeader.appendChild(closeButton);
+        }
+      }
+      
+      // Pagination (simplified for demo)
+      const paginationItems = document.querySelectorAll('.pagination-item');
+      if (paginationItems.length > 0) {
+        paginationItems.forEach(item => {
+          item.addEventListener('click', function() {
+            if (!this.classList.contains('active') && !this.querySelector('i')) {
+              paginationItems.forEach(i => i.classList.remove('active'));
+              this.classList.add('active');
+              
+              // In a real app, this would load the corresponding page of properties
+              const page = this.textContent;
+              alert('Navigating to page ' + page);
+            }
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
